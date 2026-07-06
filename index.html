@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARIBA — Security &amp; AI Portfolio</title>
+<!-- EDIT: update title above and meta description below with your real name/tagline -->
+<meta name="description" content="Portfolio of Ariba — Electrical Engineering student, AI &amp; Cybersecurity Honors.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="circuitCanvas" class="circuit-bg" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="glitch-overlay" id="glitchOverlay" aria-hidden="true"></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-window-controls" aria-hidden="true">
+    <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+  </div>
+  <a href="#hero" class="nav-logo glitch hover-glitch" data-text="guest@portfolio:~$">guest<span class="accent">@</span>portfolio<span class="accent">:~$</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#whoami" class="nav-link" data-section="whoami">whoami</a></li>
+    <li><a href="#publications" class="nav-link" data-section="publications">publications</a></li>
+    <li><a href="#skills" class="nav-link" data-section="skills">skills.sh</a></li>
+    <li><a href="#projects" class="nav-link" data-section="projects">projects/</a></li>
+    <li><a href="#experience" class="nav-link" data-section="experience">experience.log</a></li>
+    <li><a href="#contact" class="nav-link" data-section="contact">contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <div class="hero-terminal">
+    <div class="terminal-titlebar">
+      <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+      <span class="terminal-title">session — bash — 80x24</span>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+      <p class="boot-line" data-line="Initializing secure profile ..."></p>
+      <p class="boot-line" data-line="Loading modules: security.ko, ai_core.ko ... [OK]"></p>
+      <p class="boot-line" data-line="Establishing encrypted session ... [OK]"></p>
+      <p class="prompt-line" id="promptLine">
+        <span class="prompt">guest@portfolio</span>:<span class="path">~</span>$
+        <span id="typedCommand"></span><span class="cursor" id="typeCursor">█</span>
+      </p>
+      <div class="hero-result" id="heroResult">
+        <h1 class="glitch" data-text="ARIBA">ARIBA</h1>
+        <!-- EDIT: replace tagline -->
+        <p class="hero-role">Electrical Engineering Student · Honors in AI &amp; Cybersecurity</p>
+        <div class="badges">
+          <span class="badge badge-green"><span class="pulse-dot"></span>STATUS: OPEN_TO_OPPORTUNITIES</span>
+          <span class="badge badge-purple">FOCUS: AI-DRIVEN SECURITY</span>
+          <!-- EDIT: replace location -->
+          <span class="badge badge-muted">LOCATION: [YOUR_CITY, COUNTRY]</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">./view_projects</a>
+          <!-- EDIT: add your resume file at assets/resume.pdf -->
+          <a href="assets/resume.pdf" class="btn btn-outline" id="resumeBtnHero">[ view resume ]</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator" aria-hidden="true">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ WHOAMI / ABOUT ============ -->
+  <section id="whoami" class="section reveal">
+    <div class="section-header">
+      <span class="section-tag">01</span>
+      <h2 class="glitch-on-view" data-text="whoami">whoami</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="whoami-grid">
+      <div class="panel bio-panel">
+        <!-- EDIT: tweak wording to taste; university/grad date still need filling in below -->
+        <p>I'm a final-year Electrical Engineering student pursuing an Honors specialization in AI and Cybersecurity, working across the full stack of a system — from silicon and firmware up to the models that reason over it. My focus is applied security research: understanding how systems fail, then building AI that catches those failures faster than a human could.</p>
+        <p>That's taken shape as a GNN-based pipeline that localizes vulnerabilities in stripped binaries at 93%+ accuracy across 24 CWE categories (VIEL), a published IEEE paper on natural-language video moment retrieval (SurveiLens, DELCON 2025), retrieval-augmented and agentic AI systems built with LangGraph and RAG (AegisAI, Onboarding Agent), and embedded ML running real-time gesture recognition on a microcontroller in under 40KB (MotionSense TinyML).</p>
+        <p>I like problems that force me to think like both an attacker and an engineer — where finding the flaw and shipping the fix are the same skill.</p>
+        <p class="typed-out">$ echo "still compiling, still curious"<span class="cursor">█</span></p>
+      </div>
+      <div class="panel sysinfo-panel">
+        <div class="sysinfo-title">$ systeminfo --profile</div>
+        <ul class="sysinfo-list">
+          <!-- EDIT: replace UNIVERSITY / GRAD_DATE with your real info -->
+          <li><span class="key">EDUCATION</span><span class="val">B.S. Electrical Engineering (Final Year)</span></li>
+          <li><span class="key">HONORS</span><span class="val">AI &amp; Cybersecurity Track</span></li>
+          <li><span class="key">UNIVERSITY</span><span class="val">[YOUR_UNIVERSITY]</span></li>
+          <li><span class="key">GRAD_DATE</span><span class="val">[EXPECTED_GRAD_DATE]</span></li>
+          <li><span class="key">PUBLICATIONS</span><span class="val">1 (IEEE Xplore)</span></li>
+          <li><span class="key">INTERESTS</span><span class="val">ML Security · Agentic AI · Embedded ML</span></li>
+          <li><span class="key">STATUS</span><span class="val text-green">ACTIVELY_BUILDING</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications" class="section reveal">
+    <div class="section-header">
+      <span class="section-tag">02</span>
+      <h2 class="glitch-on-view" data-text="cat ./publications.log">cat ./publications.log</h2>
+      <span class="section-line"></span>
+    </div>
+    <!-- EDIT: add more publication cards the same way if you have additional papers -->
+    <div class="publications-list">
+      <article class="panel publication-card">
+        <div class="project-head">
+          <span class="file-icon">📄</span>
+          <span class="file-path">~/publications/surveilens.pdf</span>
+        </div>
+        <h3 class="glitch hover-glitch" data-text="SurveiLens: Natural Language-Based Moment Retrieval for Surveillance Video Analysis">SurveiLens: Natural Language-Based Moment Retrieval for Surveillance Video Analysis</h3>
+        <p class="publication-venue">IEEE Xplore · Presented at DELCON 2025, Jamia Millia Islamia</p>
+        <ul class="publication-points">
+          <li>Developed a deep learning framework for natural language-based moment retrieval in surveillance videos</li>
+          <li>Optimized processing using frame sampling and shot segmentation</li>
+          <li>Used CLIP &amp; BLIP for semantic video-text embeddings</li>
+          <li>Applied cosine similarity for precise temporal localization</li>
+          <li>Enhanced efficiency with SSIM-based frame filtering</li>
+          <li>Applied to real-world surveillance and video analytics</li>
+        </ul>
+        <div class="tag-list small">
+          <span class="tag">CLIP</span><span class="tag">BLIP</span><span class="tag">Computer Vision</span><span class="tag">NLP</span>
+        </div>
+        <div class="project-links">
+          <a href="https://ieeexplore.ieee.org/document/11400480" target="_blank" rel="noopener" class="link-btn">[ view on IEEE Xplore ]</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="section reveal">
+    <div class="section-header">
+      <span class="section-tag">03</span>
+      <h2 class="glitch-on-view" data-text="skills.sh">skills.sh</h2>
+      <span class="section-line"></span>
+    </div>
+    <!-- EDIT: add/remove/rename skill tags per module to match your real toolset -->
+    <!-- Cards show a preview; hover (or tab-focus) reveals the full tag list, scrollable if it overflows. -->
+    <div class="skills-grid">
+
+      <article class="panel skill-card" tabindex="0">
+        <div class="skill-summary">
+          <div class="module-header"><span class="bracket">[</span> AI/ML TOOLS &amp; LIBRARIES <span class="bracket">]</span></div>
+          <div class="tag-list small">
+            <span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span>
+          </div>
+          <span class="tag-more">+14 more</span>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="skill-details">
+          <h4><span class="bracket">[</span> AI/ML TOOLS &amp; LIBRARIES <span class="bracket">]</span></h4>
+          <div class="tag-list">
+            <span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">TensorFlow</span><span class="tag">TensorFlow Lite</span><span class="tag">PyTorch</span><span class="tag">Scikit-Learn</span><span class="tag">GraphSAGE</span><span class="tag">Random Forest</span><span class="tag">ChromaDB</span><span class="tag">Groq LLM</span><span class="tag">CLIP</span><span class="tag">BLIP</span><span class="tag">Matplotlib</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">OpenCV</span><span class="tag">MATLAB</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel skill-card" tabindex="0">
+        <div class="skill-summary">
+          <div class="module-header"><span class="bracket">[</span> KEY ML COMPETENCIES <span class="bracket">]</span></div>
+          <div class="tag-list small">
+            <span class="tag">Natural Language Processing</span><span class="tag">Deep Learning</span>
+          </div>
+          <span class="tag-more">+2 more</span>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="skill-details">
+          <h4><span class="bracket">[</span> KEY ML COMPETENCIES <span class="bracket">]</span></h4>
+          <div class="tag-list">
+            <span class="tag">Natural Language Processing</span><span class="tag">Deep Learning</span><span class="tag">Computer Vision</span><span class="tag">GNN (Graph Neural Networks)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel skill-card" tabindex="0">
+        <div class="skill-summary">
+          <div class="module-header"><span class="bracket">[</span> CYBERSECURITY TOOLS &amp; TECH <span class="bracket">]</span></div>
+          <div class="tag-list small">
+            <span class="tag">Linux</span><span class="tag">IDA Free</span><span class="tag">Ghidra</span><span class="tag">x64dbg</span>
+          </div>
+          <span class="tag-more">+4 more</span>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="skill-details">
+          <h4><span class="bracket">[</span> CYBERSECURITY TOOLS &amp; TECH <span class="bracket">]</span></h4>
+          <div class="tag-list">
+            <span class="tag">Linux</span><span class="tag">IDA Free</span><span class="tag">Ghidra</span><span class="tag">x64dbg</span><span class="tag">angr</span><span class="tag">Nmap</span><span class="tag">Metasploit</span><span class="tag">Wireshark</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel skill-card" tabindex="0">
+        <div class="skill-summary">
+          <div class="module-header"><span class="bracket">[</span> KEY CYBERSECURITY COMPETENCIES <span class="bracket">]</span></div>
+          <div class="tag-list small">
+            <span class="tag">Static &amp; Dynamic Analysis</span><span class="tag">Threat Modeling</span>
+          </div>
+          <span class="tag-more">+2 more</span>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="skill-details">
+          <h4><span class="bracket">[</span> KEY CYBERSECURITY COMPETENCIES <span class="bracket">]</span></h4>
+          <div class="tag-list">
+            <span class="tag">Static &amp; Dynamic Analysis</span><span class="tag">Threat Modeling</span><span class="tag">Vulnerability Detection</span><span class="tag">Binary Analysis</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel skill-card" tabindex="0">
+        <div class="skill-summary">
+          <div class="module-header"><span class="bracket">[</span> OTHER TECHNOLOGIES <span class="bracket">]</span></div>
+          <div class="tag-list small">
+            <span class="tag">MySQL</span><span class="tag">Flask</span><span class="tag">FastAPI</span><span class="tag">C++</span>
+          </div>
+          <span class="tag-more">+2 more</span>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="skill-details">
+          <h4><span class="bracket">[</span> OTHER TECHNOLOGIES <span class="bracket">]</span></h4>
+          <div class="tag-list">
+            <span class="tag">MySQL</span><span class="tag">Flask</span><span class="tag">FastAPI</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">Arduino</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel skill-card" tabindex="0">
+        <div class="skill-summary">
+          <div class="module-header"><span class="bracket">[</span> SOFT SKILLS <span class="bracket">]</span></div>
+          <div class="tag-list small">
+            <span class="tag">Sketching</span><span class="tag">Sports</span>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="skill-details">
+          <h4><span class="bracket">[</span> SOFT SKILLS <span class="bracket">]</span></h4>
+          <div class="tag-list">
+            <span class="tag">Sketching</span><span class="tag">Sports</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="section reveal">
+    <div class="section-header">
+      <span class="section-tag">04</span>
+      <h2 class="glitch-on-view" data-text="ls ./projects">ls ./projects</h2>
+      <span class="section-line"></span>
+    </div>
+    <!-- EDIT: replace each project card with your real projects (title, description, stack, links) -->
+    <!-- Cards show just the essentials; hover (or tab-focus) reveals the full write-up. Use the arrows / dots or scroll to slide. -->
+    <div class="projects-carousel">
+      <button type="button" class="carousel-arrow carousel-prev" id="projPrev" aria-label="Previous project">‹</button>
+
+      <div class="projects-track" id="projectsTrack">
+
+      <article class="panel project-card" tabindex="0">
+        <div class="project-summary">
+          <div class="project-head">
+            <span class="file-icon">📄</span>
+            <span class="file-path">~/projects/viel/</span>
+          </div>
+          <h3 class="glitch hover-glitch" data-text="VIEL — AI-Assisted Binary Vulnerability Detection">VIEL — AI-Assisted Binary Vulnerability Detection</h3>
+          <div class="tag-list small">
+            <span class="tag">Python</span><span class="tag">angr</span><span class="tag">Ghidra</span><span class="tag">GraphSAGE / GNN</span><span class="tag">Random Forest</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Ariba001/VIEL" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="project-details">
+          <h4>VIEL — AI-Assisted Binary Vulnerability Detection</h4>
+          <p>Security research project combining static binary analysis with machine learning to detect and localize vulnerabilities directly in compiled/stripped binaries — no source code required.</p>
+          <ul class="point-list">
+            <li>End-to-end pipeline detecting buffer overflows, format string bugs, integer overflows, and use-after-free in stripped binaries</li>
+            <li>Static analysis pipeline using angr and Ghidra headless to extract per-function control-flow graph (CFG) features</li>
+            <li>Graph-construction pipeline converting ELF binaries into function call-graph representations (graphs.pt) for graph-based ML</li>
+            <li>Random Forest baseline plus a GraphSAGE Graph Neural Network for vulnerability classification</li>
+            <li>Extended GraphSAGE to function-level localization (node classification) — pinpoints the vulnerable function, not just the binary</li>
+            <li>93.3% function-level localization accuracy (ROC-AUC 0.9975) across 24 CWE categories</li>
+            <li>Integrated the NIST Juliet Test Suite (~2,800 binaries) via a custom pipeline that auto-derives labels from paired vulnerable/patched binaries</li>
+            <li>Built a CLI tool (viel) with JSON output for CI/CD-friendly automated vulnerability scanning</li>
+            <li>Cross-platform toolchain (WSL2/Linux gcc) for large-scale binary compilation and dataset generation</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel project-card" tabindex="0">
+        <div class="project-summary">
+          <div class="project-head">
+            <span class="file-icon">📄</span>
+            <span class="file-path">~/projects/aegisai/</span>
+          </div>
+          <h3 class="glitch hover-glitch" data-text="AegisAI">AegisAI</h3>
+          <div class="tag-list small">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Groq (xAI)</span><span class="tag">ChromaDB</span><span class="tag">RAG</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Ariba001/AegisAI" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="project-details">
+          <h4>AegisAI</h4>
+          <p>Retrieval-Augmented Generation framework for grounded LLM behavior, built with FastAPI, ChromaDB, and Groq (xAI).</p>
+          <ul class="point-list">
+            <li>Built a Retrieval-Augmented Generation (RAG) framework using FastAPI, ChromaDB, and Groq</li>
+            <li>Implemented local semantic embeddings with sentence-transformers</li>
+            <li>Developed persistent vector database with similarity-based context retrieval</li>
+            <li>Created dual endpoints to compare standard LLM vs grounded LLM behavior</li>
+            <li>Designed adversarial injection test setup for governance experimentation</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel project-card" tabindex="0">
+        <div class="project-summary">
+          <div class="project-head">
+            <span class="file-icon">📄</span>
+            <span class="file-path">~/projects/motionsense-tinyml/</span>
+          </div>
+          <h3 class="glitch hover-glitch" data-text="MotionSense TinyML">MotionSense TinyML</h3>
+          <div class="tag-list small">
+            <span class="tag">Python</span><span class="tag">TensorFlow Lite</span><span class="tag">Arduino</span><span class="tag">IMU (LSM9DS1)</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Ariba001/MagicWand.git" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="project-details">
+          <h4>MotionSense TinyML</h4>
+          <p>Real-time TinyML gesture recognition system using IMU data and an MLP model, deployed end-to-end from data collection to embedded inference on Arduino.</p>
+          <ul class="point-list">
+            <li>Built a real-time TinyML gesture recognition system using IMU data and an MLP model</li>
+            <li>Designed an end-to-end pipeline from data collection to embedded deployment</li>
+            <li>Implemented normalization and temporal windowing (100×3) for consistent inference</li>
+            <li>Deployed model on Arduino via manual forward propagation using C++ weights &amp; biases</li>
+            <li>Enabled low-latency, offline inference under microcontroller memory constraints (~40KB model)</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel project-card" tabindex="0">
+        <div class="project-summary">
+          <div class="project-head">
+            <span class="file-icon">📄</span>
+            <span class="file-path">~/projects/onboarding-agent/</span>
+          </div>
+          <h3 class="glitch hover-glitch" data-text="Onboarding Agent">Onboarding Agent</h3>
+          <div class="tag-list small">
+            <span class="tag">LangGraph</span><span class="tag">Groq LLM</span><span class="tag">RAG (Chroma)</span><span class="tag">FastAPI</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Ariba001/onboardingagent.git" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="project-details">
+          <h4>Onboarding Agent</h4>
+          <p>LangGraph-orchestrated AI agent that automates document tracking, lead qualification, and multi-channel communication for vehicle loan onboarding.</p>
+          <ul class="point-list">
+            <li>Orchestrates the full workflow with LangGraph: CSV ingestion → agent processing → FastAPI endpoints → RAG-enhanced understanding → database updates</li>
+            <li>Tracks Aadhaar, bank, and RC document submission stages for vehicle loan leads</li>
+            <li>Generates tailored WhatsApp/email message drafts via Groq LLM, constrained to avoid hallucination</li>
+            <li>Uses Chroma-based RAG for context-aware understanding of customer communications</li>
+            <li>Calculates lead scores, detects callback requests, and flags missing documents with next steps</li>
+            <li>Exposes a FastAPI REST interface with Swagger docs for lead ingestion and automated responses</li>
+          </ul>
+        </div>
+      </article>
+
+      </div>
+
+      <button type="button" class="carousel-arrow carousel-next" id="projNext" aria-label="Next project">›</button>
+    </div>
+    <div class="carousel-dots" id="projectDots"></div>
+  </section>
+
+  <!-- ============ EXPERIENCE / EDUCATION ============ -->
+  <section id="experience" class="section reveal">
+    <div class="section-header">
+      <span class="section-tag">05</span>
+      <h2 class="glitch-on-view" data-text="tail -f experience.log">tail -f experience.log</h2>
+      <span class="section-line"></span>
+    </div>
+    <!-- EDIT: replace each timeline entry with your real experience / education / involvement -->
+    <!-- Compact by default; hover (or tab-focus) reveals the full description + certificate link. -->
+    <div class="timeline">
+      <div class="timeline-entry">
+        <div class="timeline-marker"></div>
+        <div class="panel timeline-content" tabindex="0">
+          <div class="timeline-summary">
+            <div class="timeline-date">[2026 — PRESENT]</div>
+            <h3 class="glitch hover-glitch" data-text="B.S. Electrical Engineering — Honors, AI &amp; Cybersecurity">B.S. Electrical Engineering — Honors, AI &amp; Cybersecurity</h3>
+            <p class="timeline-org">[YOUR_UNIVERSITY]</p>
+            <span class="hover-hint">hover for details ⤢</span>
+          </div>
+          <div class="timeline-details">
+            <div class="timeline-date">[2026 — PRESENT]</div>
+            <h4>B.S. Electrical Engineering — Honors, AI &amp; Cybersecurity</h4>
+            <p class="timeline-org">[YOUR_UNIVERSITY]</p>
+            <p>Relevant coursework: Machine Learning, Network Security, Digital Systems Design, Cryptography, Embedded Systems.</p>
+            <!-- EDIT: add your file at assets/certificates/education.pdf, or delete this button if not applicable -->
+            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/education.pdf" data-cert-title="Education — Certificate">[ view certificate ]</button>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-entry">
+        <div class="timeline-marker"></div>
+        <div class="panel timeline-content" tabindex="0">
+          <div class="timeline-summary">
+            <div class="timeline-date">[2025 — 2026]</div>
+            <h3 class="glitch hover-glitch" data-text="Cybersecurity Club — Active Member">Cybersecurity Club — Active Member</h3>
+            <p class="timeline-org">[YOUR_UNIVERSITY]</p>
+            <span class="hover-hint">hover for details ⤢</span>
+          </div>
+          <div class="timeline-details">
+            <div class="timeline-date">[2025 — 2026]</div>
+            <h4>Cybersecurity Club — Active Member</h4>
+            <p class="timeline-org">[YOUR_UNIVERSITY]</p>
+            <p>Participated in CTF competitions; led a workshop on network traffic analysis for club members.</p>
+            <!-- EDIT: add your file at assets/certificates/cyber-club.pdf, or delete this button if not applicable -->
+            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/cyber-club.pdf" data-cert-title="Cybersecurity Club — Certificate">[ view certificate ]</button>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-entry">
+        <div class="timeline-marker"></div>
+        <div class="panel timeline-content" tabindex="0">
+          <div class="timeline-summary">
+            <div class="timeline-date">[SUMMER 2025]</div>
+            <h3 class="glitch hover-glitch" data-text="[INTERNSHIP / RESEARCH ROLE TITLE]">[INTERNSHIP / RESEARCH ROLE TITLE]</h3>
+            <p class="timeline-org">[COMPANY / LAB NAME]</p>
+            <span class="hover-hint">hover for details ⤢</span>
+          </div>
+          <div class="timeline-details">
+            <div class="timeline-date">[SUMMER 2025]</div>
+            <h4>[INTERNSHIP / RESEARCH ROLE TITLE]</h4>
+            <p class="timeline-org">[COMPANY / LAB NAME]</p>
+            <p>[Brief description of what you did — 1-2 bullet points on impact/results.]</p>
+            <!-- EDIT: add your file at assets/certificates/internship.pdf, or delete this button if not applicable -->
+            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/internship.pdf" data-cert-title="Internship — Certificate">[ view certificate ]</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section reveal">
+    <div class="section-header">
+      <span class="section-tag">06</span>
+      <h2 class="glitch-on-view" data-text="contact --init">contact --init</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="panel contact-panel">
+      <p class="contact-lead">$ run establish_connection --method=<span class="text-green">any</span></p>
+      <!-- EDIT: replace all href values with your real contact links -->
+      <div class="contact-grid">
+        <a href="mailto:ariba.siddiqui001@gmail.com" class="contact-item">
+          <span class="contact-label">EMAIL</span>
+          <span class="contact-value">ariba.siddiqui001@gmail.com</span>
+        </a>
+        <a href="https://github.com/Ariba001" target="_blank" rel="noopener" class="contact-item">
+          <span class="contact-label">GITHUB</span>
+          <span class="contact-value">github.com/Ariba001</span>
+        </a>
+        <a href="https://www.linkedin.com/in/ariba-siddiqui-0618ab289/" target="_blank" rel="noopener" class="contact-item">
+          <span class="contact-label">LINKEDIN</span>
+          <span class="contact-value">linkedin.com/in/ariba-siddiqui-0618ab289/</span>
+        </a>
+        <a href="assets/resume.pdf" class="contact-item" id="resumeBtnContact">
+          <span class="contact-label">RESUME</span>
+          <span class="contact-value">view.pdf</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>guest@portfolio:~$ <span class="text-green">process exited (0)</span></p>
+  <p class="footer-meta">© 2026 ARIBA — built with HTML / CSS / JS</p>
+</footer>
+
+<div class="status-widget" id="statusWidget">
+  <span class="pulse-dot"></span><span id="clock">00:00:00</span>
+</div>
+
+<!-- ============ RESUME PREVIEW MODAL ============ -->
+<div class="resume-modal" id="resumeModal" aria-hidden="true">
+  <div class="resume-modal-backdrop" id="resumeModalBackdrop"></div>
+  <div class="resume-modal-panel" role="dialog" aria-modal="true" aria-label="Resume preview">
+    <div class="resume-modal-titlebar">
+      <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+      <span class="resume-modal-title">resume.pdf</span>
+      <button type="button" class="resume-modal-close" id="resumeModalClose" aria-label="Close preview">✕</button>
+    </div>
+    <iframe id="resumeFrame" class="resume-frame" title="Resume preview"></iframe>
+  </div>
+</div>
+
+<!-- ============ CERTIFICATE PREVIEW MODAL ============ -->
+<div class="resume-modal" id="certModal" aria-hidden="true">
+  <div class="resume-modal-backdrop" id="certModalBackdrop"></div>
+  <div class="resume-modal-panel" role="dialog" aria-modal="true" aria-label="Certificate preview">
+    <div class="resume-modal-titlebar">
+      <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+      <span class="resume-modal-title" id="certModalTitle">certificate</span>
+      <button type="button" class="resume-modal-close" id="certModalClose" aria-label="Close preview">✕</button>
+    </div>
+    <iframe id="certFrame" class="resume-frame" title="Certificate preview"></iframe>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
