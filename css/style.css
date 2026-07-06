@@ -573,7 +573,7 @@ ul { list-style: none; }
   position: absolute;
   top: -6px; left: -1px;
   width: calc(100% + 2px);
-  max-height: min(56vh, 400px);
+  max-height: min(62vh, 480px);
   background: linear-gradient(180deg, var(--bg-panel), var(--bg-panel-alt));
   border: 1px solid var(--border-glow);
   border-radius: var(--radius);
