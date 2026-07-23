@@ -575,52 +575,38 @@ ul { list-style: none; }
 
 .timeline-content {
   position: relative;
-  height: 130px;
-  overflow: visible;
-  padding: 0;
+  padding: 24px 26px;
   cursor: default;
 }
-.timeline-content:hover, .timeline-content:focus-within, .timeline-content.expanded { z-index: 60; }
+.timeline-content:hover, .timeline-content:focus-within, .timeline-content.expanded { z-index: 2; }
 
 .timeline-summary {
   display: flex; flex-direction: column; gap: 5px;
-  height: 100%; padding: 24px 26px;
-  overflow: hidden;
-  transition: opacity 160ms ease;
 }
-.timeline-content:hover .timeline-summary,
-.timeline-content:focus-within .timeline-summary,
-.timeline-content.expanded .timeline-summary { opacity: 0; }
 
+/* accordion: expands in normal flow so it pushes following entries down instead of overlapping them */
 .timeline-details {
-  position: absolute;
-  top: -6px; left: -1px;
-  width: calc(100% + 2px);
-  max-height: min(62vh, 480px);
-  background: linear-gradient(180deg, var(--bg-panel), var(--bg-panel-alt));
-  border: 1px solid var(--border-glow);
-  border-radius: var(--radius);
-  padding: 24px 26px;
-  display: flex; flex-direction: column; gap: 8px;
-  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px;
+  max-height: 0;
   opacity: 0;
-  transform: scale(0.97);
-  transform-origin: top center;
-  pointer-events: none;
-  box-shadow: 0 0 0 1px rgba(131,56,236,0.2);
-  transition: opacity 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  margin-top: 0;
+  overflow: hidden;
+  transition: max-height 380ms ease, opacity 260ms ease, margin-top 380ms ease;
 }
-.timeline-details p:not(.timeline-org) { color: var(--text-muted); font-size: 13.5px; }
-.timeline-details .cert-trigger { margin-top: 6px; align-self: flex-start; }
+.timeline-details p { color: var(--text-muted); font-size: 13.5px; }
+.timeline-details .cert-trigger { align-self: flex-start; }
 
 .timeline-content:hover .timeline-details,
 .timeline-content:focus-within .timeline-details,
 .timeline-content.expanded .timeline-details {
+  max-height: 640px;
   opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
-  box-shadow: 0 24px 60px -16px rgba(0,0,0,0.7), 0 0 0 1px rgba(131,56,236,0.35), 0 0 45px -10px rgba(131,56,236,0.5);
+  margin-top: 14px;
 }
+
+.timeline-content:hover .hover-hint,
+.timeline-content:focus-within .hover-hint,
+.timeline-content.expanded .hover-hint { opacity: 0; }
 
 .cert-trigger {
   font: inherit; font-size: 12px; color: var(--primary);
