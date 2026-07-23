@@ -540,6 +540,37 @@
     updateState();
   }
 
+  /* ---------- exclusive hover/focus expand for project cards ---------- */
+  function initProjectCardExpand() {
+    if (window.matchMedia('(hover: none)').matches) return; // touch devices use tap-to-expand instead
+    const cards = Array.from(document.querySelectorAll('.project-card'));
+    if (!cards.length) return;
+
+    cards.forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        cards.forEach(c => { if (c !== card) c.classList.remove('expanded'); });
+        card.classList.add('expanded');
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('expanded');
+      });
+
+      card.addEventListener('focusin', () => {
+        cards.forEach(c => { if (c !== card) c.classList.remove('expanded'); });
+        card.classList.add('expanded');
+      });
+
+      card.addEventListener('focusout', () => {
+        setTimeout(() => {
+          if (!card.contains(document.activeElement) && !card.matches(':hover')) {
+            card.classList.remove('expanded');
+          }
+        }, 0);
+      });
+    });
+  }
+
   /* ---------- tap-to-expand for hover-cards on touch devices ---------- */
   function initTouchExpandCards() {
     if (!window.matchMedia('(hover: none)').matches) return;
@@ -651,6 +682,7 @@
     initScrollReveal();
     initNav();
     initProjectsCarousel();
+    initProjectCardExpand();
     initTouchExpandCards();
     initResumeModal();
     initCertModal();
