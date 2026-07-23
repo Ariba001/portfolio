@@ -540,6 +540,32 @@
     updateState();
   }
 
+  /* ---------- tap-to-expand for hover-cards on touch devices ---------- */
+  function initTouchExpandCards() {
+    if (!window.matchMedia('(hover: none)').matches) return;
+    const selector = '.skill-card, .project-card, .timeline-content';
+    const cards = Array.from(document.querySelectorAll(selector));
+    if (!cards.length) return;
+
+    cards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        const isExpanded = card.classList.contains('expanded');
+        cards.forEach(c => c.classList.remove('expanded'));
+        if (!isExpanded) {
+          e.preventDefault();
+          card.classList.add('expanded');
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest(selector)) {
+        cards.forEach(c => c.classList.remove('expanded'));
+      }
+    });
+  }
+
   /* ---------- resume preview modal ---------- */
   function initResumeModal() {
     const modal = document.getElementById('resumeModal');
@@ -625,6 +651,7 @@
     initScrollReveal();
     initNav();
     initProjectsCarousel();
+    initTouchExpandCards();
     initResumeModal();
     initCertModal();
     initClock();
