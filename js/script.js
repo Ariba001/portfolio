@@ -475,11 +475,11 @@
   }
 
   /* ---------- sliding project carousel ---------- */
-  function initProjectsCarousel() {
-    const track = document.getElementById('projectsTrack');
-    const prevBtn = document.getElementById('projPrev');
-    const nextBtn = document.getElementById('projNext');
-    const dotsWrap = document.getElementById('projectDots');
+  function initCarousel(trackId, prevId, nextId, dotsId) {
+    const track = document.getElementById(trackId);
+    const prevBtn = document.getElementById(prevId);
+    const nextBtn = document.getElementById(nextId);
+    const dotsWrap = document.getElementById(dotsId);
     if (!track || !prevBtn || !nextBtn) return;
 
     const cards = Array.from(track.querySelectorAll('.project-card'));
@@ -498,7 +498,7 @@
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'carousel-dot';
-        dot.setAttribute('aria-label', `Go to project ${i + 1}`);
+        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
         dot.addEventListener('click', () => {
           track.scrollTo({ left: i * step, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         });
@@ -681,7 +681,8 @@
     initCircuitBackground();
     initScrollReveal();
     initNav();
-    initProjectsCarousel();
+    initCarousel('projectsTrack', 'projPrev', 'projNext', 'projectDots');
+    initCarousel('achievementsTrack', 'achPrev', 'achNext', 'achievementDots');
     initProjectCardExpand();
     initTouchExpandCards();
     initResumeModal();

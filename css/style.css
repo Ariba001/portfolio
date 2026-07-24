@@ -412,6 +412,8 @@ ul { list-style: none; }
 
 /* ---------- projects (sliding carousel) ---------- */
 #projects .section-header { margin-bottom: 14px; }
+#achievements { padding-top: 40px; }
+#achievements .section-header { margin-bottom: 14px; }
 
 .projects-carousel { position: relative; }
 
