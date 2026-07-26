@@ -412,7 +412,7 @@ ul { list-style: none; }
 
 /* ---------- projects (sliding carousel) ---------- */
 #projects .section-header { margin-bottom: 14px; }
-#achievements { padding-top: 40px; }
+#achievements { padding-top: 40px; padding-bottom: 10px; }
 #achievements .section-header { margin-bottom: 14px; }
 
 .projects-carousel { position: relative; }
@@ -631,7 +631,7 @@ ul { list-style: none; }
 .contact-value { font-size: 13.5px; color: var(--primary); }
 
 /* ---------- footer ---------- */
-.footer { text-align: center; padding: 50px 24px 40px; color: var(--text-dim); font-size: 12.5px; }
+.footer { text-align: center; padding: 20px 24px 40px; color: var(--text-dim); font-size: 12.5px; }
 .footer p { margin-bottom: 6px; }
 .footer-meta { color: var(--text-dim); }
 
