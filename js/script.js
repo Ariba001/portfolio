@@ -493,6 +493,7 @@
     }
 
     function buildDots() {
+      if (!dotsWrap) return;
       dotsWrap.innerHTML = '';
       cards.forEach((_, i) => {
         const dot = document.createElement('button');
@@ -508,7 +509,7 @@
 
     function updateState() {
       const index = Math.round(track.scrollLeft / step);
-      Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === index));
+      if (dotsWrap) Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === index));
       prevBtn.disabled = track.scrollLeft <= 4;
       nextBtn.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
     }
@@ -682,7 +683,7 @@
     initScrollReveal();
     initNav();
     initCarousel('projectsTrack', 'projPrev', 'projNext', 'projectDots');
-    initCarousel('achievementsTrack', 'achPrev', 'achNext', 'achievementDots');
+    initCarousel('achievementsTrack', 'achPrev', 'achNext', null);
     initProjectCardExpand();
     initTouchExpandCards();
     initResumeModal();
