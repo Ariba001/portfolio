@@ -61,12 +61,10 @@
         <div class="badges">
           <span class="badge badge-green"><span class="pulse-dot"></span>STATUS: OPEN_TO_OPPORTUNITIES</span>
           <span class="badge badge-purple">FOCUS: AI-DRIVEN SECURITY</span>
-          <!-- EDIT: replace location -->
-          <span class="badge badge-muted">LOCATION: [YOUR_CITY, COUNTRY]</span>
+          <span class="badge badge-muted">LOCATION: NEW DELHI, INDIA</span>
         </div>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">./view_projects</a>
-          <!-- EDIT: add your resume file at assets/resume.pdf -->
           <a href="assets/resume.pdf" class="btn btn-outline" id="resumeBtnHero">[ view resume ]</a>
         </div>
       </div>
@@ -91,8 +89,8 @@
       <div class="panel bio-panel">
         <!-- EDIT: tweak wording to taste; confirm GRAD_DATE below is correct -->
         <p>I'm a final-year B.Tech Electrical Engineering student at Jamia Millia Islamia, majoring in AI and Cybersecurity, working across the full stack of a system — from silicon and firmware up to the models that reason over it. My focus is applied security research: understanding how systems fail, then building AI that catches those failures faster than a human could.</p>
-        <p>Currently interning as an AI Engineering Intern at Arresto Solutions Pvt. Ltd., building an AI-driven Learning Management System — a FastAPI/PostgreSQL backend powering generative course creation, a RAG-based AI tutor (ChromaDB, hybrid BM25 + vector search, cross-encoder reranking), and automated avatar-narrated video production, all via the Claude API.</p>
-        <p>Outside of that, it's shown up as a GNN-based pipeline that localizes vulnerabilities in stripped binaries at 93%+ accuracy across 24 CWE categories (VIEL), a published IEEE paper on natural-language video moment retrieval (SurveiLens, DELCON 2025), agentic AI systems built with LangGraph and RAG (AegisAI, Onboarding Agent), and embedded ML running real-time gesture recognition on a microcontroller in under 40KB (MotionSense TinyML).</p>
+        <p>In summer 2026 I was an AI and Backend Engineering Intern at Arresto Solutions, where I built an AI-native learning management system: a FastAPI/PostgreSQL backend, a course-generation pipeline that checks its own claims against the source material, and a hybrid RAG tutor that reached 0.925 recall on a 40-query evaluation set.</p>
+        <p>On the security side, I've built ARGUS, a reinforcement-learning agent that defends networks it has never seen (you can play against it in the browser), VIEL, which finds vulnerable functions in stripped binaries, and TriageLens, which turns raw alerts into scored reports. On the electrical side, I work on digital twins, learned control for power converters, and models small enough for a microcontroller. I've also published an IEEE paper on searching surveillance video with plain language (SurveiLens, DELCON 2025).</p>
         <p>I like problems that force me to think like both an attacker and an engineer — where finding the flaw and shipping the fix are the same skill.</p>
         <p class="typed-out">$ echo "still compiling, still curious"<span class="cursor">█</span></p>
       </div>
@@ -104,9 +102,9 @@
           <li><span class="key">MAJORS</span><span class="val">AI &amp; Cybersecurity</span></li>
           <li><span class="key">UNIVERSITY</span><span class="val">Jamia Millia Islamia</span></li>
           <li><span class="key">GRAD_DATE</span><span class="val">2027</span></li>
-          <li><span class="key">CURRENT_ROLE</span><span class="val">AI Engineering Intern @ Arresto Solutions</span></li>
+          <li><span class="key">EXPERIENCE</span><span class="val">AI &amp; Backend Intern @ Arresto Solutions (2026)</span></li>
           <li><span class="key">PUBLICATIONS</span><span class="val">1 (IEEE Xplore)</span></li>
-          <li><span class="key">INTERESTS</span><span class="val">ML Security · Agentic AI · Embedded ML</span></li>
+          <li><span class="key">INTERESTS</span><span class="val">ML Security · Agentic AI · Edge AI &amp; Control</span></li>
           <li><span class="key">STATUS</span><span class="val text-green">ACTIVELY_BUILDING</span></li>
         </ul>
       </div>
@@ -142,6 +140,7 @@
         </div>
         <div class="project-links">
           <a href="https://ieeexplore.ieee.org/document/11400480" target="_blank" rel="noopener" class="link-btn">[ view on IEEE Xplore ]</a>
+          <a href="https://github.com/Ariba001/SurveiLens" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
         </div>
       </article>
     </div>
@@ -164,13 +163,13 @@
           <div class="tag-list small">
             <span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span>
           </div>
-          <span class="tag-more">+14 more</span>
+          <span class="tag-more">+16 more</span>
           <span class="hover-hint">hover for details ⤢</span>
         </div>
         <div class="skill-details">
           <h4><span class="bracket">[</span> AI/ML TOOLS &amp; LIBRARIES <span class="bracket">]</span></h4>
           <div class="tag-list">
-            <span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">TensorFlow</span><span class="tag">TensorFlow Lite</span><span class="tag">PyTorch</span><span class="tag">Scikit-Learn</span><span class="tag">GraphSAGE</span><span class="tag">Random Forest</span><span class="tag">ChromaDB</span><span class="tag">Groq LLM</span><span class="tag">CLIP</span><span class="tag">BLIP</span><span class="tag">Matplotlib</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">OpenCV</span><span class="tag">MATLAB</span>
+            <span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">TensorFlow</span><span class="tag">TensorFlow Lite</span><span class="tag">PyTorch</span><span class="tag">Scikit-Learn</span><span class="tag">GraphSAGE</span><span class="tag">PPO / DDPG</span><span class="tag">Gymnasium</span><span class="tag">Random Forest</span><span class="tag">ChromaDB</span><span class="tag">Groq LLM</span><span class="tag">CLIP</span><span class="tag">BLIP</span><span class="tag">Matplotlib</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">OpenCV</span><span class="tag">MATLAB</span>
           </div>
         </div>
       </article>
@@ -245,6 +244,57 @@
 
       <article class="panel skill-card" tabindex="0">
         <div class="skill-summary">
+          <div class="module-header"><span class="bracket">[</span> ELECTRICAL &amp; CONTROL <span class="bracket">]</span></div>
+          <div class="tag-list small">
+            <span class="tag">MATLAB/Simulink</span><span class="tag">Digital Twins</span><span class="tag">Power Converters</span>
+          </div>
+          <span class="tag-more">+4 more</span>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="skill-details">
+          <h4><span class="bracket">[</span> ELECTRICAL &amp; CONTROL <span class="bracket">]</span></h4>
+          <div class="tag-list">
+            <span class="tag">MATLAB/Simulink</span><span class="tag">Digital Twins</span><span class="tag">Power Converters</span><span class="tag">Simscape Electrical</span><span class="tag">LTspice / PSpice</span><span class="tag">PID Control</span><span class="tag">RL Control (DDPG)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel skill-card" tabindex="0">
+        <div class="skill-summary">
+          <div class="module-header"><span class="bracket">[</span> EMBEDDED &amp; HARDWARE <span class="bracket">]</span></div>
+          <div class="tag-list small">
+            <span class="tag">Arduino</span><span class="tag">Embedded C</span><span class="tag">TinyML</span>
+          </div>
+          <span class="tag-more">+6 more</span>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="skill-details">
+          <h4><span class="bracket">[</span> EMBEDDED &amp; HARDWARE <span class="bracket">]</span></h4>
+          <div class="tag-list">
+            <span class="tag">Arduino</span><span class="tag">Embedded C</span><span class="tag">TinyML</span><span class="tag">I2C</span><span class="tag">PWM</span><span class="tag">ADC</span><span class="tag">IMU &amp; Sensor Interfacing</span><span class="tag">Oscilloscope</span><span class="tag">Function Generator</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel skill-card" tabindex="0">
+        <div class="skill-summary">
+          <div class="module-header"><span class="bracket">[</span> BACKEND &amp; CLOUD <span class="bracket">]</span></div>
+          <div class="tag-list small">
+            <span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">AWS</span>
+          </div>
+          <span class="tag-more">+6 more</span>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="skill-details">
+          <h4><span class="bracket">[</span> BACKEND &amp; CLOUD <span class="bracket">]</span></h4>
+          <div class="tag-list">
+            <span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">pgvector</span><span class="tag">REST APIs</span><span class="tag">JWT / RBAC</span><span class="tag">CI/CD</span><span class="tag">pytest</span><span class="tag">Git</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel skill-card" tabindex="0">
+        <div class="skill-summary">
           <div class="module-header"><span class="bracket">[</span> SOFT SKILLS <span class="bracket">]</span></div>
           <div class="tag-list small">
             <span class="tag">Sketching</span><span class="tag">Sports</span>
@@ -269,7 +319,6 @@
       <h2 class="glitch-on-view" data-text="ls ./projects">ls ./projects</h2>
       <span class="section-line"></span>
     </div>
-    <!-- EDIT: replace each project card with your real projects (title, description, stack, links) -->
     <!-- Cards show just the essentials; hover (or tab-focus) reveals the full write-up. Use the arrows / dots or scroll to slide. -->
     <div class="projects-carousel">
       <button type="button" class="carousel-arrow carousel-prev" id="projPrev" aria-label="Previous project">‹</button>
@@ -280,11 +329,41 @@
         <div class="project-summary">
           <div class="project-head">
             <span class="file-icon">📄</span>
+            <span class="file-path">~/projects/argus/</span>
+          </div>
+          <h3 class="glitch hover-glitch" data-text="ARGUS — RL Network Defence">ARGUS — RL Network Defence</h3>
+          <div class="tag-list small">
+            <span class="tag">PyTorch</span><span class="tag">PPO</span><span class="tag">GNN</span><span class="tag">Gymnasium</span>
+          </div>
+          <div class="project-links">
+            <a href="https://ariba001.github.io/ARGUS/" target="_blank" rel="noopener" class="link-btn">[ play ]</a>
+            <a href="https://github.com/Ariba001/ARGUS" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="project-details">
+          <h4>ARGUS — RL Network Defence</h4>
+          <p>A reinforcement-learning defender that learns to protect a simulated network from an attacker it can only partly see. Playable in the browser: defend the network yourself, watch the AI, or design an attack against it.</p>
+          <ul class="point-list">
+            <li>Built a Gymnasium environment with scans, decoys, isolation and restore actions under partial observability</li>
+            <li>Trained a graph neural network policy with PPO, so one agent can play networks it has never seen</li>
+            <li>Saves the database in 97% of episodes on unseen networks, and 92% when the attack is new too</li>
+            <li>Modelled 184 attack designs (routes plus tricks such as backdoors and re-routing), holding 36 out of training</li>
+            <li>Benchmarked against hand-written and rule-based defenders across several training seeds</li>
+            <li>Ported the rules and trained model to plain JavaScript, checked turn by turn against 320 recorded Python episodes</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel project-card" tabindex="0">
+        <div class="project-summary">
+          <div class="project-head">
+            <span class="file-icon">📄</span>
             <span class="file-path">~/projects/viel/</span>
           </div>
           <h3 class="glitch hover-glitch" data-text="VIEL — AI-Assisted Binary Vulnerability Detection">VIEL — AI-Assisted Binary Vulnerability Detection</h3>
           <div class="tag-list small">
-            <span class="tag">Python</span><span class="tag">angr</span><span class="tag">Ghidra</span><span class="tag">GraphSAGE / GNN</span><span class="tag">Random Forest</span>
+            <span class="tag">Python</span><span class="tag">angr</span><span class="tag">Ghidra</span><span class="tag">GNN</span>
           </div>
           <div class="project-links">
             <a href="https://github.com/Ariba001/VIEL" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
@@ -304,6 +383,146 @@
             <li>Integrated the NIST Juliet Test Suite (~2,800 binaries) via a custom pipeline that auto-derives labels from paired vulnerable/patched binaries</li>
             <li>Built a CLI tool (viel) with JSON output for CI/CD-friendly automated vulnerability scanning</li>
             <li>Cross-platform toolchain (WSL2/Linux gcc) for large-scale binary compilation and dataset generation</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel project-card" tabindex="0">
+        <div class="project-summary">
+          <div class="project-head">
+            <span class="file-icon">📄</span>
+            <span class="file-path">~/projects/kernelsentinel/</span>
+          </div>
+          <h3 class="glitch hover-glitch" data-text="KernelSentinel">KernelSentinel</h3>
+          <div class="tag-list small">
+            <span class="tag">eBPF</span><span class="tag">PyTorch</span><span class="tag">pgvector</span><span class="tag">FastAPI</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Ariba001/KernelSentinel" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="project-details">
+          <h4>KernelSentinel</h4>
+          <p>A prototype security engine for microservice traffic: it models which services talk to each other and scores unusual behaviour. Development currently runs on a simulated event stream.</p>
+          <ul class="point-list">
+            <li>Wrote an eBPF socket probe and a userspace pipeline for service-to-service flow events</li>
+            <li>JA3/JA4 TLS fingerprinting to flag suspicious tunnels, plus an OWASP-style payload scanner</li>
+            <li>Time-decayed service graph, so recent traffic counts more than old traffic</li>
+            <li>Temporal GNN autoencoder design (GCN + GRU) that scores anomalies by reconstruction error</li>
+            <li>PostgreSQL + pgvector storage for behaviour embeddings, served through FastAPI and WebSockets</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel project-card" tabindex="0">
+        <div class="project-summary">
+          <div class="project-head">
+            <span class="file-icon">📄</span>
+            <span class="file-path">~/projects/triagelens/</span>
+          </div>
+          <h3 class="glitch hover-glitch" data-text="TriageLens — Alert Triage">TriageLens — Alert Triage</h3>
+          <div class="tag-list small">
+            <span class="tag">FastAPI</span><span class="tag">asyncio</span><span class="tag">SQLite</span><span class="tag">Docker</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Ariba001/TriageLens" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="project-details">
+          <h4>TriageLens — Alert Triage</h4>
+          <p>Takes a raw security alert, looks up its IPs, domains, URLs and hashes across threat-intelligence sources, and returns a scored report an analyst can act on.</p>
+          <ul class="point-list">
+            <li>Queries VirusTotal, AbuseIPDB, MISP and AlienVault OTX in parallel, within each free-tier rate limit</li>
+            <li>Transparent risk scoring with YAML weights and a breakdown of every signal</li>
+            <li>Accepts Microsoft Sentinel incidents or generic JSON; outputs Markdown, JSON or terminal reports</li>
+            <li>Read-only by design: never submits samples, and never sends private IPs to third parties</li>
+            <li>A failed provider appears as a gap in the report instead of crashing the run</li>
+            <li>CLI with pipeline-friendly exit codes, a REST API, and a test suite that runs fully offline</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel project-card" tabindex="0">
+        <div class="project-summary">
+          <div class="project-head">
+            <span class="file-icon">📄</span>
+            <span class="file-path">~/projects/breather-digital-twin/</span>
+          </div>
+          <h3 class="glitch hover-glitch" data-text="Transformer Breather Digital Twin">Transformer Breather Digital Twin</h3>
+          <div class="tag-list small">
+            <span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">Edge AI</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Ariba001/Predictive-Maintenance-Transformer-Breather" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="project-details">
+          <h4>Transformer Breather Digital Twin</h4>
+          <p>A digital twin of a transformer silica gel breather, used to train a small model that warns when the gel is saturating, before moisture damages the insulating oil.</p>
+          <ul class="point-list">
+            <li>Modelled moisture absorption, health index and remaining useful life in MATLAB/Simulink</li>
+            <li>Generated a 19-signal dataset from an automated sweep of 432 scenarios</li>
+            <li>Classifies health as Healthy, Warning or Critical with 98% accuracy in simulation</li>
+            <li>Filtered noisy humidity, temperature and RGB signals, and split data by run to prevent leakage</li>
+            <li>In progress: collecting real sensor data and quantizing the model for a microcontroller</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel project-card" tabindex="0">
+        <div class="project-summary">
+          <div class="project-head">
+            <span class="file-icon">📄</span>
+            <span class="file-path">~/projects/powerconverter-rl/</span>
+          </div>
+          <h3 class="glitch hover-glitch" data-text="RL Voltage Control for a Buck Converter">RL Voltage Control for a Buck Converter</h3>
+          <div class="tag-list small">
+            <span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">DDPG</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Ariba001/PowerConverter-RL" target="_blank" rel="noopener" class="link-btn">[ github ]</a>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="project-details">
+          <h4>RL Voltage Control for a Buck Converter</h4>
+          <p>Reinforcement learning in place of a conventional controller: an agent sets the duty cycle of a 24V to 12V DC-DC buck converter to hold its output voltage steady.</p>
+          <ul class="point-list">
+            <li>Built the control framework in MATLAB/Simulink with a DDPG actor-critic agent</li>
+            <li>Designed observations and rewards around error integration and a strict ±1V tolerance</li>
+            <li>Tuned experience replay, mini-batch size and target smoothing for stable convergence</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel project-card" tabindex="0">
+        <div class="project-summary">
+          <div class="project-head">
+            <span class="file-icon">🔒</span>
+            <span class="file-path">~/projects/wali/</span>
+          </div>
+          <h3 class="glitch hover-glitch" data-text="Wali — Private AI Assistant">Wali — Private AI Assistant</h3>
+          <div class="tag-list small">
+            <span class="tag">Local LLM</span><span class="tag">RAG</span><span class="tag">Voice</span><span class="tag">FastAPI</span>
+          </div>
+          <div class="project-links">
+            <span class="private-note">private project</span>
+          </div>
+          <span class="hover-hint">hover for details ⤢</span>
+        </div>
+        <div class="project-details">
+          <h4>Wali — Private AI Assistant</h4>
+          <p>A personal assistant that answers questions about your own documents, by text or voice. The language model, search and speech all run on the laptop, so your files stay with you.</p>
+          <ul class="point-list">
+            <li>Answers from your PDFs, Word files and notes, citing the file and page, and is told to say so when the answer isn't there</li>
+            <li>Combines search by meaning with keyword search to find the right passage</li>
+            <li>Listens and speaks offline, using local speech recognition and speech synthesis</li>
+            <li>Asks for approval before removing a document</li>
+            <li>Shows your documents as an interactive 3D sky, where similar passages sit close together</li>
+            <li>Can be reached from the owner's phone over a private network</li>
           </ul>
         </div>
       </article>
@@ -421,32 +640,34 @@
           </div>
           <div class="timeline-details">
             <p>Relevant coursework: Machine Learning, Network Security, Digital Systems Design, Cryptography, Embedded Systems.</p>
-            <!-- EDIT: add your file at assets/certificates/education.pdf, or delete this button if not applicable -->
-            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/education.pdf" data-cert-title="Education — Certificate">[ view certificate ]</button>
+            <!-- EDIT: add assets/certificates/education.pdf, then uncomment:
+            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/education.pdf" data-cert-title="Education — Certificate">[ view certificate ]</button> -->
           </div>
         </div>
       </div>
       <div class="timeline-entry">
         <div class="timeline-marker"></div>
         <div class="panel timeline-content" tabindex="0">
-          <!-- EDIT: confirm the real start date for this internship — currently a placeholder -->
           <div class="timeline-summary">
-            <div class="timeline-date">[2025 — PRESENT]</div>
-            <h3 class="glitch hover-glitch" data-text="AI Engineering Intern — Arresto Solutions Pvt. Ltd.">AI Engineering Intern — Arresto Solutions Pvt. Ltd.</h3>
+            <div class="timeline-date">[JUN 2026 — AUG 2026]</div>
+            <h3 class="glitch hover-glitch" data-text="AI and Backend Engineering Intern">AI and Backend Engineering Intern</h3>
             <p class="timeline-org">Arresto Solutions Pvt. Ltd.</p>
             <span class="hover-hint">hover for details ⤢</span>
           </div>
           <div class="timeline-details">
             <p>Contributing to the design and development of an AI-driven Learning Management System that transforms raw training documents into complete, ready-to-deploy courses — combining generative AI, retrieval-augmented tutoring, and automated video production.</p>
             <ul class="point-list">
-              <li>Contributed to the design and development of an AI-powered LMS that automatically converts training documents into structured courses with narrated content, quizzes, and AI-generated avatar videos, using FastAPI, PostgreSQL, and the Claude API</li>
-              <li>Built and integrated a Retrieval-Augmented Generation (RAG) pipeline (ChromaDB, hybrid BM25 + vector search, cross-encoder reranking) powering an AI tutor for contextual, document-grounded learner support</li>
+              <li>Built the backend in FastAPI, PostgreSQL and ChromaDB, including REST APIs, database schemas and async background jobs</li>
+              <li>Engineered a hybrid RAG pipeline (bge-m3, BM25, Reciprocal Rank Fusion, cross-encoder reranking) reaching 0.925 recall and 0.925 MRR on a 40-query evaluation set</li>
+              <li>Designed a three-stage course pipeline (Analyse, Outline, Script) with structured tool schemas and parallel lesson generation</li>
+              <li>Added grounding audits that detect and repair unsupported LLM claims before a course is published</li>
+              <li>Secured the APIs with JWT and role-based access, and set up pytest, Docker and AWS (ECS, RDS, CodeBuild) CI/CD</li>
             </ul>
             <div class="tag-list small">
-              <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Flutter</span><span class="tag">Claude API</span><span class="tag">RAG / ChromaDB</span><span class="tag">JWT Auth</span><span class="tag">Docker</span>
+              <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Flutter</span><span class="tag">Claude API</span><span class="tag">RAG / ChromaDB</span><span class="tag">JWT Auth</span><span class="tag">Docker</span><span class="tag">AWS</span>
             </div>
-            <!-- EDIT: add your file at assets/certificates/arresto-internship.pdf, or delete this button if not applicable -->
-            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/arresto-internship.pdf" data-cert-title="Arresto Solutions — Internship Certificate">[ view certificate ]</button>
+            <!-- EDIT: add assets/certificates/arresto-internship.pdf, then uncomment:
+            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/arresto-internship.pdf" data-cert-title="Arresto Solutions — Internship Certificate">[ view certificate ]</button> -->
           </div>
         </div>
       </div>
@@ -461,8 +682,22 @@
           </div>
           <div class="timeline-details">
             <p>Participated in CTF competitions; led a workshop on network traffic analysis for club members.</p>
-            <!-- EDIT: add your file at assets/certificates/cyber-club.pdf, or delete this button if not applicable -->
-            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/cyber-club.pdf" data-cert-title="Cybersecurity Club — Certificate">[ view certificate ]</button>
+            <!-- EDIT: add assets/certificates/cyber-club.pdf, then uncomment:
+            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/cyber-club.pdf" data-cert-title="Cybersecurity Club — Certificate">[ view certificate ]</button> -->
+          </div>
+        </div>
+      </div>
+      <div class="timeline-entry">
+        <div class="timeline-marker"></div>
+        <div class="panel timeline-content" tabindex="0">
+          <div class="timeline-summary">
+            <div class="timeline-date">[DURING B.TECH]</div>
+            <h3 class="glitch hover-glitch" data-text="Student Consultant — Magic Bus NGO Project">Student Consultant — Magic Bus NGO Project</h3>
+            <p class="timeline-org">180 Degrees Consulting, JMI</p>
+            <span class="hover-hint">hover for details ⤢</span>
+          </div>
+          <div class="timeline-details">
+            <p>Researched market feasibility for a line of sustainable bamboo products, then developed the positioning and go-to-market strategy and presented it to the NGO.</p>
           </div>
         </div>
       </div>
@@ -524,14 +759,18 @@
             <span class="tag">Hackathon</span><span class="tag">2025</span>
           </div>
           <div class="project-links">
-            <!-- EDIT: add your file at assets/certificates/sih-2025.pdf -->
-            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/sih-2025.pdf" data-cert-title="Smart India Hackathon (SIH) 2025 — Certificate">[ view certificate ]</button>
+            <!-- EDIT: add assets/certificates/sih-2025.pdf, then uncomment:
+            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/sih-2025.pdf" data-cert-title="Smart India Hackathon (SIH) 2025 — Certificate">[ view certificate ]</button> -->
           </div>
           <span class="hover-hint">hover for details ⤢</span>
         </div>
         <div class="project-details">
           <h4>Smart India Hackathon (SIH) 2025 — Finalist</h4>
           <p>Reached the finals of Smart India Hackathon 2025, a nationwide hackathon initiative by the Government of India.</p>
+          <ul class="point-list">
+            <li>Built an engine that evaluates research proposals and checks their compliance, using LLaMA 3 and hybrid RAG</li>
+            <li>Added semantic novelty detection to compare proposals by meaning</li>
+          </ul>
         </div>
       </article>
 
@@ -543,17 +782,17 @@
           </div>
           <h3 class="glitch hover-glitch" data-text="RIISE Research Poster — 4th Place">RIISE Research Poster — 4th Place</h3>
           <div class="tag-list small">
-            <span class="tag">Research</span>
+            <span class="tag">Research</span><span class="tag">2025</span>
           </div>
           <div class="project-links">
-            <!-- EDIT: add your file at assets/certificates/riise-poster.pdf -->
-            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/riise-poster.pdf" data-cert-title="RIISE Research Poster — Certificate">[ view certificate ]</button>
+            <!-- EDIT: add assets/certificates/riise-poster.pdf, then uncomment:
+            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/riise-poster.pdf" data-cert-title="RIISE Research Poster — Certificate">[ view certificate ]</button> -->
           </div>
           <span class="hover-hint">hover for details ⤢</span>
         </div>
         <div class="project-details">
           <h4>RIISE Research Poster — 4th Place</h4>
-          <p>Won 4th place in the research poster presentation at RIISE, organized by IIIT Delhi.</p>
+          <p>Won 4th place in the research poster presentation at RIISE 2025, organized by IIIT Delhi, for SurveiLens: finding moments in surveillance video from a plain-language description.</p>
         </div>
       </article>
 
@@ -568,14 +807,18 @@
             <span class="tag">Hackathon</span><span class="tag">2025</span>
           </div>
           <div class="project-links">
-            <!-- EDIT: add your file at assets/certificates/ai-matchverse.pdf -->
-            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/ai-matchverse.pdf" data-cert-title="AI-Matchverse — Certificate">[ view certificate ]</button>
+            <!-- EDIT: add assets/certificates/ai-matchverse.pdf, then uncomment:
+            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/ai-matchverse.pdf" data-cert-title="AI-Matchverse — Certificate">[ view certificate ]</button> -->
           </div>
           <span class="hover-hint">hover for details ⤢</span>
         </div>
         <div class="project-details">
           <h4>AI-Matchverse — Winner</h4>
           <p>Winner of AI-Matchverse, a hackathon organized by GDG JMI, 2025.</p>
+          <ul class="point-list">
+            <li>Designed a deep learning recommendation engine with a two-tower architecture</li>
+            <li>Used approximate nearest-neighbour vector search for fast matchmaking</li>
+          </ul>
         </div>
       </article>
 
@@ -590,14 +833,18 @@
             <span class="tag">Competition</span><span class="tag">2024</span>
           </div>
           <div class="project-links">
-            <!-- EDIT: add your file at assets/certificates/shark-tank.pdf -->
-            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/shark-tank.pdf" data-cert-title="Shark Tank — Certificate">[ view certificate ]</button>
+            <!-- EDIT: add assets/certificates/shark-tank.pdf, then uncomment:
+            <button type="button" class="link-btn cert-trigger" data-cert="assets/certificates/shark-tank.pdf" data-cert-title="Shark Tank — Certificate">[ view certificate ]</button> -->
           </div>
           <span class="hover-hint">hover for details ⤢</span>
         </div>
         <div class="project-details">
           <h4>Shark Tank — 3rd Place</h4>
-          <p>Won 3rd place at Shark Tank, organized by 180 Degrees Consulting (180DC) JMI, 2024.</p>
+          <p>Won 3rd place at Shark Tank, organized by 180 Degrees Consulting (180DC) JMI, 2024, in a field of 50+ teams.</p>
+          <ul class="point-list">
+            <li>Pitched Pristine, a computer-vision tool for assessing water quality</li>
+            <li>Built the CNN classifier and made the technical and business case</li>
+          </ul>
         </div>
       </article>
 

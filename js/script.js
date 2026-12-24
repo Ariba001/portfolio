@@ -495,7 +495,9 @@
     function buildDots() {
       if (!dotsWrap) return;
       dotsWrap.innerHTML = '';
-      cards.forEach((_, i) => {
+      // one dot per reachable scroll position, not per card
+      const stops = Math.ceil((track.scrollWidth - track.clientWidth - 4) / step) + 1;
+      for (let i = 0; i < stops; i++) {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'carousel-dot';
@@ -504,14 +506,15 @@
           track.scrollTo({ left: i * step, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         });
         dotsWrap.appendChild(dot);
-      });
+      }
     }
 
     function updateState() {
-      const index = Math.round(track.scrollLeft / step);
+      const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+      const index = atEnd && dotsWrap ? dotsWrap.children.length - 1 : Math.round(track.scrollLeft / step);
       if (dotsWrap) Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === index));
       prevBtn.disabled = track.scrollLeft <= 4;
-      nextBtn.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+      nextBtn.disabled = atEnd;
     }
 
     prevBtn.addEventListener('click', () => {
@@ -521,24 +524,26 @@
       track.scrollBy({ left: step, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
 
-    track.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        track.scrollLeft += e.deltaY;
-      }
-    }, { passive: false });
-
     track.addEventListener('scroll', () => requestAnimationFrame(updateState), { passive: true });
 
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => { measure(); updateState(); }, 200);
+      resizeTimer = setTimeout(() => { measure(); buildDots(); updateState(); }, 200);
     });
 
     measure();
     buildDots();
     updateState();
+  }
+
+  /* ---------- repeat card links inside the pop-out, which covers the originals ---------- */
+  function initDetailLinks() {
+    document.querySelectorAll('.project-card').forEach(card => {
+      const links = card.querySelector('.project-summary .project-links');
+      const title = card.querySelector('.project-details h4');
+      if (links && links.children.length && title) title.after(links.cloneNode(true));
+    });
   }
 
   /* ---------- exclusive hover/focus expand for project cards ---------- */
@@ -684,6 +689,7 @@
     initNav();
     initCarousel('projectsTrack', 'projPrev', 'projNext', 'projectDots');
     initCarousel('achievementsTrack', 'achPrev', 'achNext', null);
+    initDetailLinks();
     initProjectCardExpand();
     initTouchExpandCards();
     initResumeModal();
