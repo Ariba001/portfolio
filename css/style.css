@@ -206,7 +206,7 @@ ul { list-style: none; }
   color: var(--primary); font-size: clamp(15px, 2.2vw, 19px); font-weight: 600;
 }
 .hero-role li { display: inline-flex; align-items: center; gap: 14px; }
-.hero-role li:not(:last-child)::after { content: "/"; color: var(--text-dim); font-weight: 400; }
+.hero-role li:not(:last-child)::after { content: "•"; color: var(--text-muted); }
 
 .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 
