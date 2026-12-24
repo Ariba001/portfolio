@@ -200,7 +200,13 @@ ul { list-style: none; }
   color: var(--text-primary);
 }
 
-.hero-role { margin-top: 10px; color: var(--text-muted); font-size: 15px; }
+.hero-role {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
+  margin-top: 12px; padding: 0; list-style: none;
+  color: var(--primary); font-size: clamp(15px, 2.2vw, 19px); font-weight: 600;
+}
+.hero-role li { display: inline-flex; align-items: center; gap: 14px; }
+.hero-role li:not(:last-child)::after { content: "/"; color: var(--text-dim); font-weight: 400; }
 
 .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 
