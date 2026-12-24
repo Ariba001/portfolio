@@ -36,7 +36,7 @@
 
     function nextBootLine() {
       if (lineIndex >= bootLines.length) {
-        setTimeout(typeCommandLine, 250);
+        setTimeout(typeCommandLine, 100);
         return;
       }
       const el = bootLines[lineIndex];
@@ -48,14 +48,14 @@
 
     function typeCommandLine() {
       let i = 0;
-      const speed = 90;
+      const speed = 55;
       (function step() {
         if (i <= command.length) {
           typedCommand.textContent = command.slice(0, i);
           i++;
           setTimeout(step, speed);
         } else {
-          setTimeout(revealResult, 400);
+          setTimeout(revealResult, 150);
         }
       })();
     }
@@ -75,37 +75,6 @@
     if (!el || prefersReducedMotion) return;
     el.classList.add('glitching');
     setTimeout(() => el.classList.remove('glitching'), 350);
-  }
-
-  function scheduleRandomGlitch() {
-    if (prefersReducedMotion) return;
-    const heroTitle = document.querySelector('.hero .glitch');
-    const delay = 2600 + Math.random() * 4000;
-    setTimeout(() => {
-      triggerGlitch(heroTitle);
-      scheduleRandomGlitch();
-    }, delay);
-  }
-
-  /* ---------- full-screen signal-corruption burst ---------- */
-  function triggerGlobalGlitch() {
-    const overlay = document.getElementById('glitchOverlay');
-    if (!overlay || prefersReducedMotion) return;
-    overlay.classList.remove('active');
-    void overlay.offsetWidth; // restart animation
-    overlay.classList.add('active');
-    const heroTitle = document.querySelector('.hero .glitch');
-    triggerGlitch(heroTitle);
-    setTimeout(() => overlay.classList.remove('active'), 300);
-  }
-
-  function scheduleGlobalGlitch() {
-    if (prefersReducedMotion) return;
-    const delay = 9000 + Math.random() * 9000;
-    setTimeout(() => {
-      triggerGlobalGlitch();
-      scheduleGlobalGlitch();
-    }, delay);
   }
 
   /* ---------- hover glitch on headings ---------- */
@@ -417,7 +386,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.18 });
+    }, { threshold: 0.05 });
 
     revealEls.forEach(el => observer.observe(el));
   }
@@ -537,15 +506,6 @@
     updateState();
   }
 
-  /* ---------- repeat card links inside the pop-out, which covers the originals ---------- */
-  function initDetailLinks() {
-    document.querySelectorAll('.project-card').forEach(card => {
-      const links = card.querySelector('.project-summary .project-links');
-      const title = card.querySelector('.project-details h4');
-      if (links && links.children.length && title) title.after(links.cloneNode(true));
-    });
-  }
-
   /* ---------- exclusive hover/focus expand for project cards ---------- */
   function initProjectCardExpand() {
     if (window.matchMedia('(hover: none)').matches) return; // touch devices use tap-to-expand instead
@@ -580,7 +540,7 @@
   /* ---------- tap-to-expand for hover-cards on touch devices ---------- */
   function initTouchExpandCards() {
     if (!window.matchMedia('(hover: none)').matches) return;
-    const selector = '.skill-card, .project-card, .timeline-content';
+    const selector = '.project-card, .timeline-content:not(.always-open)';
     const cards = Array.from(document.querySelectorAll(selector));
     if (!cards.length) return;
 
@@ -681,15 +641,11 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     runBootSequence();
-    scheduleRandomGlitch();
-    scheduleGlobalGlitch();
     initHoverGlitch();
     initCircuitBackground();
     initScrollReveal();
     initNav();
-    initCarousel('projectsTrack', 'projPrev', 'projNext', 'projectDots');
     initCarousel('achievementsTrack', 'achPrev', 'achNext', null);
-    initDetailLinks();
     initProjectCardExpand();
     initTouchExpandCards();
     initResumeModal();

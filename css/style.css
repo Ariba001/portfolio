@@ -85,22 +85,6 @@ ul { list-style: none; }
   background: radial-gradient(ellipse at 50% 0%, transparent 40%, rgba(0,0,0,0.55) 100%);
 }
 
-/* full-screen signal-corruption burst (Zero Day accent) */
-.glitch-overlay {
-  position: fixed; inset: 0; z-index: 400; pointer-events: none; opacity: 0;
-}
-.glitch-overlay.active { animation: screen-glitch 260ms steps(1) both; }
-@keyframes screen-glitch {
-  0%   { opacity: 0; transform: translateX(0); }
-  8%   { opacity: 1; transform: translateX(-4px);
-         background: linear-gradient(transparent 0 20%, rgba(77,255,240,0.10) 20% 23%, transparent 23% 55%, rgba(255,77,109,0.10) 55% 58%, transparent 58% 100%); }
-  22%  { transform: translateX(3px);
-         background: linear-gradient(transparent 0 38%, rgba(179,136,255,0.12) 38% 43%, transparent 43% 100%); }
-  36%  { transform: translateX(-2px); opacity: 0.8; }
-  55%  { transform: translateX(1px); opacity: 0.4; }
-  100% { opacity: 0; transform: translateX(0); }
-}
-
 /* ---------- panels (shared card look) ---------- */
 .panel {
   background: linear-gradient(180deg, var(--bg-panel), var(--bg-panel-alt));
@@ -296,32 +280,29 @@ ul { list-style: none; }
 .glitch-on-view { position: relative; }
 
 /* ---------- sections ---------- */
-.section { max-width: 1080px; margin: 0 auto; padding: 110px 24px 40px; }
+.section { max-width: 1080px; margin: 0 auto; padding: 76px 24px 24px; }
 
 .section.reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms ease, transform 700ms ease; }
 .section.reveal.in-view { opacity: 1; transform: translateY(0); }
 
 /* ---------- staggered card reveal ---------- */
-.skill-card, .project-card, .timeline-entry {
+.project-card, .timeline-entry {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 450ms ease, transform 450ms ease;
 }
-.section.reveal.in-view .skill-card,
 .section.reveal.in-view .project-card,
 .section.reveal.in-view .timeline-entry {
   opacity: 1;
   transform: translateY(0);
 }
-.skill-card:nth-child(2), .project-card:nth-child(2), .timeline-entry:nth-child(2) { transition-delay: 70ms; }
-.skill-card:nth-child(3), .project-card:nth-child(3), .timeline-entry:nth-child(3) { transition-delay: 140ms; }
-.skill-card:nth-child(4), .project-card:nth-child(4), .timeline-entry:nth-child(4) { transition-delay: 210ms; }
-.skill-card:nth-child(5), .project-card:nth-child(5), .timeline-entry:nth-child(5) { transition-delay: 280ms; }
-.skill-card:nth-child(6), .project-card:nth-child(6), .timeline-entry:nth-child(6) { transition-delay: 350ms; }
+.project-card:nth-child(2), .timeline-entry:nth-child(2) { transition-delay: 70ms; }
+.project-card:nth-child(3), .timeline-entry:nth-child(3) { transition-delay: 140ms; }
+.project-card:nth-child(4), .timeline-entry:nth-child(4) { transition-delay: 210ms; }
+.project-card:nth-child(5), .timeline-entry:nth-child(5) { transition-delay: 280ms; }
+.project-card:nth-child(6), .timeline-entry:nth-child(6) { transition-delay: 350ms; }
 
-.section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
-
-#whoami { padding-top: 40px; }
+.section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
 
 .section-tag {
   font-size: 12px; color: var(--text-dim); border: 1px solid var(--border-subtle);
@@ -349,8 +330,8 @@ ul { list-style: none; }
 .sysinfo-list .key { color: var(--text-dim); letter-spacing: 0.5px; }
 .sysinfo-list .val { color: var(--text-primary); text-align: right; }
 
-/* ---------- skills (hover-to-expand cards, like projects) ---------- */
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+/* ---------- skills ---------- */
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 
 .module-header { font-size: 12px; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 4px; }
 .module-header .bracket { color: var(--text-dim); }
@@ -364,60 +345,39 @@ ul { list-style: none; }
 .tag:hover { color: var(--primary); border-color: var(--border-glow); box-shadow: 0 0 12px rgba(131,56,236,0.25); }
 .tag-list.small .tag { font-size: 11px; padding: 5px 10px; }
 
-.skill-card {
-  position: relative;
-  height: 204px;
-  overflow: visible;
-  padding: 0;
-  cursor: default;
-}
-.skill-card:hover, .skill-card:focus-within, .skill-card.expanded { z-index: 60; }
+.skill-group { display: flex; flex-direction: column; gap: 14px; }
+.skill-group .module-header { margin-bottom: 0; }
+.skill-used { font-size: 12px; color: var(--text-muted); margin-top: auto; }
+.skill-specialty { margin-top: 22px; font-size: 13.5px; color: var(--text-muted); }
 
-.skill-summary {
-  display: flex; flex-direction: column; gap: 12px;
-  height: 100%; padding: 22px;
-  overflow: hidden;
-  transition: opacity 160ms ease;
-}
-.skill-card:hover .skill-summary,
-.skill-card:focus-within .skill-summary,
-.skill-card.expanded .skill-summary { opacity: 0; }
+/* ---------- featured projects + compact list ---------- */
+.featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.featured-card { display: flex; flex-direction: column; gap: 13px; }
+.featured-card h3 { font-size: 1.1rem; line-height: 1.35; }
+.featured-card > p { color: var(--text-muted); font-size: 13.5px; }
+.featured-card > .result-line { color: var(--secondary-green); border-left: 2px solid var(--secondary-green); padding-left: 12px; }
+.more-info summary { font-size: 12px; color: var(--text-muted); cursor: pointer; }
+.more-info summary:hover, .more-row summary:hover .more-name { color: var(--primary); }
+.more-info .point-list { margin-top: 12px; }
+.featured-card .point-list li, .more-body .point-list li { font-size: 13px; }
 
-.tag-more { font-size: 11px; color: var(--text-dim); letter-spacing: 0.3px; }
-
-.skill-details {
-  position: absolute;
-  top: 50%; left: 50%;
-  width: calc(100% + 30px);
-  max-width: min(400px, 92vw);
-  max-height: min(56vh, 420px);
-  background: linear-gradient(180deg, var(--bg-panel), var(--bg-panel-alt));
-  border: 1px solid var(--border-glow);
-  border-radius: 14px;
-  padding: 24px;
-  display: flex; flex-direction: column; gap: 14px;
-  overflow-y: auto;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.82);
-  pointer-events: none;
-  box-shadow: 0 0 0 1px rgba(131,56,236,0.2);
-  transition: opacity 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-}
-.skill-details h4 { font-size: 0.85rem; letter-spacing: 1.2px; color: var(--primary); }
-.skill-details .tag-list { gap: 9px; }
-
-.skill-card:hover .skill-details,
-.skill-card:focus-within .skill-details,
-.skill-card.expanded .skill-details {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-  pointer-events: auto;
-  box-shadow: 0 30px 80px -18px rgba(0,0,0,0.75), 0 0 0 1px rgba(131,56,236,0.4), 0 0 60px -10px rgba(131,56,236,0.55);
+.more-title { margin: 34px 0 14px; font-size: 14px; font-weight: 500; color: var(--text-muted); }
+.more-list { padding: 6px 28px; }
+.more-row { border-bottom: 1px dashed var(--border-subtle); }
+.more-row:last-child { border-bottom: none; }
+.more-row summary { display: grid; grid-template-columns: 290px 1fr; gap: 4px 18px; padding: 13px 0; cursor: pointer; font-size: 13.5px; list-style: none; }
+.more-row summary::-webkit-details-marker { display: none; }
+.more-name { color: var(--text-primary); }
+.more-name::before { content: "+ "; color: var(--primary); }
+.more-row[open] .more-name::before { content: "- "; }
+.more-desc { color: var(--text-muted); font-size: 13px; }
+.more-body { padding: 4px 0 18px 18px; }
+.more-body .project-links { margin-top: 12px; }
+@media (max-width: 860px) {
+  .featured-grid, .more-row summary { grid-template-columns: 1fr; }
 }
 
-/* ---------- projects (sliding carousel) ---------- */
-#projects .section-header { margin-bottom: 14px; }
-#achievements { padding-top: 40px; padding-bottom: 10px; }
+/* ---------- achievements (sliding carousel) ---------- */
 #achievements .section-header { margin-bottom: 14px; }
 #achievements .projects-track { height: 390px; }
 #achievements .project-card { height: 216px; }
@@ -567,7 +527,6 @@ ul { list-style: none; }
 }
 
 /* ---------- experience timeline (hover-to-expand cards, like projects) ---------- */
-#experience { padding-top: 40px; }
 #experience .section-header { margin-bottom: 14px; }
 
 .timeline { position: relative; padding-left: 28px; }
@@ -615,8 +574,9 @@ ul { list-style: none; }
 
 .timeline-content:hover .timeline-details,
 .timeline-content:focus-within .timeline-details,
-.timeline-content.expanded .timeline-details {
-  max-height: 640px;
+.timeline-content.expanded .timeline-details,
+.timeline-content.always-open .timeline-details {
+  max-height: 900px;
   opacity: 1;
   margin-top: 14px;
 }
@@ -731,10 +691,10 @@ ul { list-style: none; }
   .cursor, .pulse-dot, .scroll-line { animation: none; }
   .glitch.glitching::before, .glitch.glitching::after { animation: none; opacity: 0; }
   .section.reveal, .hero-result,
-  .skill-card, .project-card, .timeline-entry { transition: none; opacity: 1; transform: none; }
+  .project-card, .timeline-entry { transition: none; opacity: 1; transform: none; }
 }
 
 /* ---------- touch devices: tap-to-expand affordance ---------- */
 @media (hover: none) {
-  .skill-card, .project-card, .timeline-content { cursor: pointer; }
+  .project-card, .timeline-content { cursor: pointer; }
 }
